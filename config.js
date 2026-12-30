@@ -9,6 +9,7 @@ const CONFIG = {
 
   heroDate: '01 Jan 2027',
   heroGreeting: 'كل عام وأنت بخير يا حبيبي أحمد',
+  heroScroll: 'اسحب للأسفل',
 
   counterTitle: 'بدايتنا',
   counterSince: 'سوا من',
