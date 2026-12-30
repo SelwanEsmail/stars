@@ -3,7 +3,7 @@ const $ = id => document.getElementById(id);
 const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const { start } = CONFIG;
 const two = n => String(n).padStart(2, '0');
-const CODE = two(start.day) + two(start.month) + start.year;
+const CODE = `${start.day}${start.month}${start.year}`;
 const wait = ms => new Promise(r => setTimeout(r, calm ? 0 : ms));
 const rnd = (a = 1, b = 0) => b + Math.random() * (a - b);
 
@@ -205,13 +205,14 @@ document.addEventListener('visibilitychange', () => { if (document.hidden) ac?.s
 
 /* ───── القفل ───── */
 let typed = '', busy = false;
-$('slots').innerHTML = '<i>·</i>'.repeat(8);
+$('slots').innerHTML = '<i>·</i>'.repeat(CODE.length);
+for (const n of [`${start.day}`.length, `${start.day}${start.month}`.length]) $('slots').children[n - 1].classList.add('gap');  // فراغ بعد اليوم وبعد الشهر
 const paint = () => [...$('slots').children].forEach((e, i) => { e.textContent = typed[i] ?? '·'; e.classList.toggle('on', i < typed.length); });
 async function press(k) {
   if (busy) return;
   if (k === 'del') typed = typed.slice(0, -1); else typed += k;
   paint();
-  if (typed.length < 8) return;
+  if (typed.length < CODE.length) return;
   busy = true;
   if (typed === CODE) { startAudio(); open(); return; }
   $('slots').classList.add('bad'); $('lockHint').textContent = CONFIG.lockWrong;
