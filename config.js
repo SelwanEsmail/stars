@@ -8,7 +8,7 @@ const CONFIG = {
   lockWrong: 'مش هذا اليوم، جرّب مرة ثانية',
 
   heroDate: '01 Jan 2027',
-  heroGreeting: 'كل عام وأنت بخير يا عمري',
+  heroGreeting: 'كل عام وأنت بخير يا حبيبي أحمد',
 
   counterTitle: 'بدايتنا',
   counterSince: 'سوا من',
